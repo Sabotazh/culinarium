@@ -1,0 +1,47 @@
+<div class="container">
+  <h1>Кулінарні шедеври</h1>
+
+  <div class="search-bar">
+    <input
+      type="text"
+      [(ngModel)]="searchQuery"
+      placeholder="Я хочу приготувати..."
+      class="search-input"
+    >
+  </div>
+
+  <div class="recipe-grid">
+    @for (recipe of filteredRecipes(); track recipe.id) {
+      <div class="recipe-card">
+        <img [src]="recipe.imageUrl" [alt]="recipe.title" class="card-image">
+
+        <div class="card-content">
+          <div class="card-meta">
+            <span class="badge">{{ recipe.category }}</span>
+            <span class="difficulty {{ recipe.difficulty }}">
+              {{ recipe.difficulty | uppercase }}
+            </span>
+          </div>
+
+          <h2>{{ recipe.title }}</h2>
+          <p class="description">{{ recipe.description }}</p>
+
+          <div class="card-footer">
+            <div class="stat">
+              <div class="stat">🕒 {{ recipe.totalTime | duration }}</div>
+            </div>
+            <div class="stat">
+              🔥 {{ recipe.nutrition?.calories }} ккал
+            </div>
+          </div>
+
+          <a [routerLink]="['/recipe', recipe.id]" class="btn-detail">Детальніше</a>
+        </div>
+      </div>
+    } @empty {
+      <div class="no-results">
+        <p>На жаль, за запитом "<strong>{{ searchQuery() }}</strong>" нічого не знайдено.</p>
+      </div>
+    }
+  </div>
+</div>

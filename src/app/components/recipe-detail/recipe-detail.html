@@ -1,0 +1,46 @@
+@if (recipe(); as r) {
+  <div class="recipe-header">
+    <img [src]="r.imageUrl" [alt]="r.title" class="hero-image">
+    <div class="header-content">
+      <h1>{{ r.title }}</h1>
+      <p class="meta">
+        <span>🕒 {{ r.totalTime | duration }}</span>
+        <span>🔥 {{ r.nutrition?.calories }} ккал</span>
+        <span>👨‍🍳 {{ r.author }}</span>
+      </p>
+      <p class="description">{{ r.description }}</p>
+    </div>
+  </div>
+
+  <div class="recipe-body">
+    <div class="ingredients-section">
+      <h3>Інгредієнти</h3>
+      <ul>
+        @for (ing of r.ingredients; track ing.id) {
+          <li>
+            <input type="checkbox">
+            <b>{{ ing.amount }} {{ ing.unit }}</b> {{ ing.name }}
+            @if (ing.group) { <small>({{ ing.group }})</small> }
+          </li>
+        }
+      </ul>
+    </div>
+
+    <div class="instructions-section">
+      <h3>Приготування</h3>
+      <div class="steps">
+        @for (step of r.instructions; track step.stepNumber) {
+          <div class="step">
+            <div class="step-number">{{ step.stepNumber }}</div>
+            <div class="step-content">
+              <p>{{ step.description }}</p>
+              @if (step.duration) { <small>⏱ {{ step.duration }} хв</small> }
+            </div>
+          </div>
+        }
+      </div>
+    </div>
+  </div>
+} @else {
+  <p>Рецепт не знайдено або завантажується...</p>
+}
